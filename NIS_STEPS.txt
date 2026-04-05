@@ -1,0 +1,115 @@
+WAPITI WEB VULNERABILITY SCANNING USING OWASP JUICE SHOP
+STEP-BY-STEP EXECUTION COMMANDS
+
+---
+
+1. RUN OWASP JUICE SHOP USING DOCKER
+
+docker run -d -p 3001:3000 bkimminich/juice-shop
+
+---
+
+2. VERIFY CONTAINER IS RUNNING
+
+docker ps
+
+---
+
+3. OPEN APPLICATION IN BROWSER
+
+[http://localhost:3001](http://localhost:3001)
+
+---
+
+4. UNINSTALL EXISTING WAPITI (IF ANY)
+
+pip uninstall wapiti3
+pip uninstall wapiti3
+
+---
+
+5. UPGRADE PIP
+
+python -m pip install --upgrade pip
+
+---
+
+6. INSTALL WAPITI
+
+pip install wapiti3
+
+---
+
+7. RUN WAPITI USING FULL PATH
+
+C:\Users\manas\AppData\Roaming\Python\Python312\Scripts\wapiti.exe --help
+
+---
+
+8. BASIC SCAN
+
+C:\Users\manas\AppData\Roaming\Python\Python312\Scripts\wapiti.exe -u [http://localhost:3001](http://localhost:3001) -f html -o report
+
+---
+
+9. CRAWLING TEST
+
+C:\Users\manas\AppData\Roaming\Python\Python312\Scripts\wapiti.exe -u [http://localhost:3001](http://localhost:3001) --scope domain
+
+---
+
+10. SQL INJECTION SCAN
+
+C:\Users\manas\AppData\Roaming\Python\Python312\Scripts\wapiti.exe -u [http://localhost:3001](http://localhost:3001) --module sql
+
+---
+
+11. XSS SCAN
+
+C:\Users\manas\AppData\Roaming\Python\Python312\Scripts\wapiti.exe -u [http://localhost:3001](http://localhost:3001) --module xss
+
+---
+
+12. FILE DISCLOSURE SCAN
+
+C:\Users\manas\AppData\Roaming\Python\Python312\Scripts\wapiti.exe -u [http://localhost:3001](http://localhost:3001) --module file
+
+---
+
+13. FULL VULNERABILITY SCAN
+
+C:\Users\manas\AppData\Roaming\Python\Python312\Scripts\wapiti.exe -u [http://localhost:3001](http://localhost:3001) -f html --level 2
+
+---
+
+14. VIEW GENERATED REPORT
+
+cd report
+
+OR
+
+cd C:\Users\manas.wapiti\generated_report
+
+---
+
+15. OPEN REPORT IN BROWSER
+
+index.html
+
+OR
+
+localhost_3001_*.html
+
+---
+
+16. STOP DOCKER CONTAINER (OPTIONAL)
+
+docker ps
+
+docker stop <container_id>
+
+---
+
+END OF EXECUTION STEPS
+
+---
